@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ku-library-mcp"
+version = "0.1.0"
+description = "Korea University Library MCP server"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "httpx",
+    "beautifulsoup4",
+    "cryptography",
+    "pillow>=10,<12",
+    "mcp>=2.3,<3",
+    "pydantic>=2.14,<3",
+    "anyio>=4,<5",
+]
+
+[project.scripts]
+ku-library-mcp = "mcp_server.server:run"
+
+[tool.setuptools.packages.find]
+include = ["ku_library*", "mcp_server*"]
